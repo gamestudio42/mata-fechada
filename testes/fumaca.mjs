@@ -1,0 +1,9 @@
+// a fumaça da fogueira e do moquém, a poeira e as lascas, de dia, de noite e nas duas visões. Uso: node ver.mjs pasta testes/fumaca.mjs bonita
+export default async ({ p, foto, J }) => {
+  p.on('pageerror', e => console.log('ERRO', e.message)); await p.click('#capa .ir'); await p.waitForTimeout(1200); await p.addStyleTag({ content: '#hud,#capa,#nomes,#balao,.balao,#fala{display:none!important}' });
+  await J(() => { const j = aldeia.jogo; j.rec = { madeira: 900, taquara: 900, comida: 300 }; const f = (t, x, z) => { for (let c = 0; c < 200; c++) { const a = c * 2.4, r = Math.sqrt(c) * .7, q = j.obras.length; j.montar(t, x + Math.cos(a) * r, z + Math.sin(a) * r); if (j.obras.length > q) { j.terminar(j.obras.at(-1)); return; } } }; f('moquem', -6, 33); f('farinha', 7, 35); });
+  const cena = async (n, x, z, d, zoom, hora) => { await J(a => { aldeia.jogo.hora = a[4]; aldeia.ir(a[0], a[1], a[2]); aldeia.cam.zoom = a[3]; aldeia.cam.updateProjectionMatrix(); }, [x, z, d, zoom, hora]); await p.waitForTimeout(2600); await foto(n); };
+  await cena('s1-fogueira', 0, 25, 16, 1.5, .3); await cena('s2-aldeia', 0, 27, 40, 1, .3);
+  await J(() => { aldeia.ir(0, 32, 20); aldeia.cam.zoom = 1.6; aldeia.cam.updateProjectionMatrix(); }); await p.waitForTimeout(1500); await J(() => { const j = aldeia.jogo; j.ev.push({ tipo: 'pronta', o: { x: -5, z: 31 } }, { tipo: 'rompeu', x: -1.5, z: 32 }, { tipo: 'plantouMata', x: 2, z: 31 }, { tipo: 'tiro', x: 4.5, z: 32, rumo: 1.2 }); }); for (const k of [1, 2, 3]) { await p.waitForTimeout(k === 1 ? 130 : 250); await foto('s3-poeira-' + k); }
+  await cena('s4-noite', 0, 25, 16, 1.5, .92); await J(() => { aldeia.jogo.hora = .3; }); await p.keyboard.down('c'); await cena('s5-mata', 0, 27, 34, 1, .3); await p.keyboard.up('c'); await p.waitForTimeout(900);
+};

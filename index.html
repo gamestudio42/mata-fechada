@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mata Fechada: Kurityva</title>
+<style>/*ESTILO*/</style>
+</head>
+<body>
+<canvas id="tela" aria-label="A aldeia vista de cima"></canvas>
+<div id="hud" hidden>
+  <canvas id="cerca-mata" aria-hidden="true" hidden></canvas>
+  <canvas id="cipo" aria-hidden="true"></canvas>
+  <header id="topo">
+    <div id="recursos" class="painel"></div>
+    <div id="ameaca" class="painel"><canvas id="ceu" aria-hidden="true"></canvas><div class="linha"><strong id="a-nome"></strong><span id="a-tempo"></span></div><div id="a-barra"><span></span><i></i><span></span></div><p id="a-info"></p><div id="caminho" hidden></div><button id="a-ja" class="leve">Estamos prontos</button></div>
+    <div id="tempo" class="painel"></div>
+  </header>
+  <div id="baloes"></div>
+  <div id="nomes" aria-hidden="true"></div>
+  <section id="pedidos" class="painel" hidden></section>
+  <section id="bandeja" class="painel" hidden></section>
+  <section id="trabalhos" class="painel" hidden aria-label="Trabalho da aldeia"></section>
+  <section id="guia" class="painel" hidden></section>
+  <section id="ficha" class="painel" hidden></section>
+  <nav id="sub" aria-label="Escolhas" hidden></nav>
+  <nav id="barra" aria-label="Ordens"></nav>
+  <div id="avisos" aria-live="polite"></div>
+  <div id="pausado" hidden>Pausado</div>
+  <div id="fala" hidden></div>
+  <div id="dica" hidden></div>
+</div>
+<canvas id="mata"></canvas>
+<div id="porta"><span class="simbolo" aria-hidden="true"></span><button id="entrar">Entrar na mata</button></div>
+<p id="pular">Clique para pular</p>
+<div id="capa"><div id="titulo" role="img" aria-label="Mata Fechada: Kurityva"></div><p id="subtitulo" aria-hidden="true">Kurityva</p><div class="dentro"></div></div>
+<div id="espera" role="status" aria-label="Entrando na mata"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M43.0 0.0L26.8 11.1L30.4 30.4L11.1 26.8L0.0 43.0L-11.1 26.8L-30.4 30.4L-26.8 11.1L-43.0 0.0L-26.8 -11.1L-30.4 -30.4L-11.1 -26.8L-0.0 -43.0L11.1 -26.8L30.4 -30.4L26.8 -11.1Z"/></svg><i><b></b></i></div>
+<!--LICENCAS-->
+<!--JOGO-->
+</body>
+</html>

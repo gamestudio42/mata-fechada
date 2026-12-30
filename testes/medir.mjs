@@ -1,0 +1,2 @@
+// velocidade perto da aldeia, de longe e na pesca, com o peso de cada parte. Uso: node ver.mjs pasta testes/medir.mjs leve|media|bonita intel
+export default async ({ p, foto, J }) => { await p.click('.ir'); for (const [n, x, z, d] of [['perto', 0, 28, 44], ['longe', 0, 24, 110], ['rio', 23, 29, 46]]) { await J(v => aldeia.ir(...v), [x, z, d]); await p.waitForTimeout(3000); console.log(n, await J(() => aldeia.fps | 0), 'fps'); } await foto('medir-' + await J(() => new URLSearchParams(location.search).get('q'))); };

@@ -1,0 +1,4 @@
+// Desenha de novo as peças da marca em PNG. Uso, na pasta do jogo: node identidade/exportar.mjs
+import { build } from 'esbuild'; import { chromium } from 'playwright-core'; import fs from 'fs';
+const r = await build({ stdin: { contents: `import {Titulo,simbolo} from './js/marca.js';const t=new Titulo(1800);t.crescer(99);window.P={titulo:t.e.toDataURL(),simbolo:simbolo(1024).toDataURL(),'icone-192':simbolo(192).toDataURL(),'icone-512':simbolo(512).toDataURL(),'icone-48':simbolo(48).toDataURL()}`, resolveDir: process.cwd() }, bundle: true, write: false, format: 'iife' });
+const b = await chromium.launch({ channel: 'chrome', headless: true }), p = await b.newPage(); await p.addScriptTag({ content: r.outputFiles[0].text }); for (const [k, v] of Object.entries(await p.evaluate(() => window.P))) fs.writeFileSync(`identidade/${k}.png`, Buffer.from(v.split(',')[1], 'base64')); await b.close();

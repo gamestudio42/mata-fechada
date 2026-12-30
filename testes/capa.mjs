@@ -1,0 +1,1 @@
+export default async ({ p, foto }) => { console.log(await p.title()); await foto('capa'); await p.setViewportSize({ width: 1100, height: 680 }); await p.waitForTimeout(600); await foto('capa-menor'); await p.click('.ir'); await p.waitForTimeout(1500); console.log(await p.locator('#a-nome').innerText()); };

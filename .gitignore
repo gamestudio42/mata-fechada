@@ -1,0 +1,10 @@
+node_modules/
+/_site/
+/fotos/
+/versao-*/
+# gerado de som/ por montar.mjs
+/js/sons-dados.js
+.DS_Store
+Thumbs.db
+.claude/
+/prova.html

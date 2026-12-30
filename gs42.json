@@ -1,0 +1,14 @@
+{
+  "title": "Mata Fechada: Kurityva",
+  "tagline": {
+    "en": "Care for a fictional Guarani village, pass its knowledge on, and keep the trail from reaching it.",
+    "pt": "Cuide de uma aldeia guarani fictícia, passe adiante o que ela sabe e não deixe a trilha chegar.",
+    "es": "Cuida una aldea guaraní ficticia, transmite lo que sabe y no dejes que la senda llegue a ella.",
+    "fr": "Prenez soin d’un village guarani fictif, transmettez son savoir et empêchez la piste de l’atteindre.",
+    "de": "Sorge für ein fiktives Guaraní-Dorf, gib sein Wissen weiter und halte den Pfad von ihm fern."
+  },
+  "cover": "docs/screenshots/cover.jpg",
+  "genre": "colony-builder",
+  "tech": ["JavaScript", "Three.js", "Web Audio"],
+  "order": 11
+}

@@ -1,0 +1,1 @@
+{"name":"mata-fechada","version":"0.2.0-alpha","private":true,"license":"AGPL-3.0-or-later","type":"module","scripts":{"montar":"node montar.mjs","site":"node montar.mjs --site"},"dependencies":{"@fontsource/alegreya":"^6.0.1","@fontsource/alegreya-sans":"^6.0.1","three":"^0.170.0"},"devDependencies":{"esbuild":"^0.28.2","playwright-core":"^1.66.1"}}

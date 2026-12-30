@@ -1,0 +1,9 @@
+// sem tela: a vocação aparece vendo o que a pessoa faz, criança cresce, e ninguém é impedido de aprender outra coisa
+import { Jogo } from '../js/jogo.js'; const ok = (n, v, x = '') => console.log(v ? 'PASSA' : 'FALHA', n, x); const j = new Jogo(+process.argv[2] || 4); j.rec.comida = 4000; const viu = [], cresceu = [];
+const kids = j.gente.filter(p => p.crianca); ok('três crianças no começo', kids.length === 3); const k = kids[0], velho = j.gente.find(p => p.velho); ok('criança fica fora dos trabalhos', k.job === 'crianca');
+const conhecidas = () => j.s.todos.filter(p => !p.velho && j.s.vocacao(p)).length; ok('ninguém jovem começa com vocação descoberta', conhecidas() === 0);
+for (let t = 0; t < 1500 && j.dia < 6; t += .05) { j.passo(.05); for (const e of j.ev) { if (e.tipo === 'vocacao') viu.push(`d${j.dia} ${e.p.nome} ${e.p.voc}`); if (e.tipo === 'crianca' || e.tipo === 'cresceu') cresceu.push(`d${j.dia} ${e.p?.nome}`); } j.ev = []; }
+ok('vocações descobertas', viu.length > 0, viu.join(', ')); ok('crianças cresceram', cresceu.length > 0 || kids.some(p => !p.crianca), cresceu.join(', ')); ok('nem todas de uma vez', conhecidas() < j.s.todos.filter(p => !p.velho).length, conhecidas());
+// mesmo tempo com a mesma pessoa, com e sem vocação
+const J2 = new Jogo(4), m = J2.gente.find(p => p.velho && p !== J2.s.sabio), s = m.voc, [a, b] = J2.gente.filter(p => !p.velho && !p.crianca); a.voc = s; b.voc = s === 'agua' ? 'terra' : 'agua'; ok('os dois podem ir junto', !J2.s.andarCom(a, m, s) && !J2.s.andarCom(b, m, s)); let ta = 0, tb = 0; for (let t = 0; t < 280; t += .05) { J2.passo(.05); for (const e of J2.ev) if (e.tipo === 'fez') { if (e.p === a) ta ||= t; if (e.p === b) tb ||= t; } J2.ev = []; }
+ok('quem tem vocação aprende mais depressa, e quem não tem também aprende', ta > 0 && tb > ta, `${ta.toFixed(0)}s e ${tb.toFixed(0)}s`);

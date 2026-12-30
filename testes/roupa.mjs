@@ -1,0 +1,8 @@
+// a roupa de cada idade, de frente, de lado e de costas: ninguém de criança ou jovem com o corpo descoberto. Uso: node ver.mjs pasta testes/roupa.mjs bonita
+export default async ({ p, J }) => {
+  await p.click('#capa .ir'); await p.waitForTimeout(1200); await p.addStyleTag({ content: '#hud,#capa,#nomes,#balao,.balao,#fala{display:none!important}' });
+  for (const [n, giro] of [['frente', 0], ['lado', 1.5], ['costas', 3.1]]) {
+    const r = await J(giro => { const j = aldeia.jogo; j.hora = .3; aldeia.pausa = true; const g = j.gente, um = f => g.find(f); window.el ??= (() => { const c = g.filter(q => q.crianca), a = g.filter(q => !q.crianca && !q.velho), m = a.filter(q => q.mulher), h = a.filter(q => !q.mulher); m[1].adulto = 1e9; h[1].adulto = 1e9; return [c.find(q => q.mulher) || c[0], c.find(q => !q.mulher) || c[1], m[1], h[1], m[0], h[0], um(q => q.velho && q.mulher), um(q => q.velho && !q.mulher)].filter(Boolean); })(); for (const q of g) if (!el.includes(q)) q.dentro = true; for (const q of j.caca) { q.x = 60; q.z = -60; }
+      el.forEach((q, i) => Object.assign(q, { dentro: false, usa: null, sentado: false, faz: null, posto: null, leva: null, barco: null, anda: 0, x: -3 + (i - 3.5) * 1.35, z: 33, rumo: giro, pose: 'espreita' })); aldeia.cam.zoom = 1.35; aldeia.cam.updateProjectionMatrix(); aldeia.ir(-3, 32.6, 13); aldeia.giro = 0; for (let i = 0; i < 10; i++) { j.t += .04; aldeia.avancar(.0001); } return el.map(q => [q.nome, j.s.fase(q), q.mulher]); }, giro);
+    await p.waitForTimeout(700); await p.screenshot({ path: `${process.argv[2]}/roupa-${n}.png`, clip: { x: 60, y: 130, width: 1400, height: 520 } }); if (n === 'frente') console.log(JSON.stringify(r)); }
+};
